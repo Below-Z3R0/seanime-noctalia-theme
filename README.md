@@ -64,7 +64,8 @@ server, because the file is read server-side: every client shares the same path.
 > **Permissions.** The manifest declares `readPaths` for the two default locations
 > (`$HOME/.local/state/noctalia/seanime/*` and `$HOME/.config/noctalia/seanime/*`). Pointing the
 > field somewhere else needs a manifest with that path added — the server refuses reads outside
-> the declared paths.
+> the declared paths. With a custom `$XDG_STATE_HOME` the template writes outside both defaults:
+> the stock path then reports `Not found`, and the manifest has to declare the new one.
 >
 > The read happens **on the server**, so a containerised Seanime needs the Noctalia state
 > directory mounted inside it, mapped to the server user's home:
