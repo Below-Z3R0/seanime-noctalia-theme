@@ -106,7 +106,7 @@ meaning, with the alpha baked in where Seanime expects a translucent surface:
 | `--subtle`, `--subtle-highlight`, `--border` | `on_surface` at 6 %, 8 %, 10 % |
 | `--muted`, `--muted-highlight` | `on_surface_variant`, `on_surface` |
 | `--media-accent-color`, `--ring` | `primary` |
-| `--brand` | `primary_container` |
+| `--brand` | `primary` (it is a selection border; `primary_container` vanished against light backgrounds) |
 
 **Brand scale** — `--color-brand-50…950` is computed in OKLCH. The base colour keeps its exact
 identity at step 500; every other step borrows the shape of Tailwind's own ramp, so the scale
@@ -118,8 +118,14 @@ defaults read from it (`--paper` is grey-950, `--border` is grey-200), so rescal
 theme would move every surface away from what the app expects. Only the hue is borrowed from
 the palette, at a chroma low enough to stay neutral.
 
-The plugin also keeps the document's colour scheme in step with the Noctalia theme, so Seanime's
-own `dark:` variants follow the palette instead of fighting it.
+The plugin never touches the document's colour-scheme class. Seanime ships a single dark theme —
+`globals.css` defines `:root` and `.dark`, there is no `.light` — and its provider pins the class
+(`ThemeProvider forcedTheme="dark"`), so flipping it only disables the app's own `dark:` variants
+(badges, checkboxes, tabs). The palette is applied entirely through the `:root` variables, which
+win over both `.dark` and Seanime's inline custom colours.
+
+`--nt-mode` is exported by the template and parsed, but the plugin does not act on it: the app has
+no light scheme to switch into.
 
 ## How it stays up to date
 
